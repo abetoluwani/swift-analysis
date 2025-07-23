@@ -1,4 +1,4 @@
-import { type Icon } from "@tabler/icons-react";
+import { Link, useLocation } from "react-router-dom";
 
 import {
   SidebarGroup,
@@ -8,15 +8,19 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 
-export function NavMain({
-  items,
-}: {
-  items: {
-    title: string;
-    url: string;
-    icon?: Icon;
-  }[];
-}) {
+type NavMainItem = {
+  title: string;
+  url: string;
+  icon?: React.ElementType;
+};
+
+type NavMainProps = {
+  items: NavMainItem[];
+};
+
+export function NavMain({ items }: NavMainProps) {
+  const location = useLocation();
+
   return (
     <SidebarGroup>
       <SidebarGroupContent className="flex flex-col gap-2">
@@ -40,14 +44,25 @@ export function NavMain({
           </SidebarMenuItem>
         </SidebarMenu> */}
         <SidebarMenu>
-          {items.map((item) => (
-            <SidebarMenuItem key={item.title}>
-              <SidebarMenuButton tooltip={item.title}>
-                {item.icon && <item.icon />}
-                <span>{item.title}</span>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          ))}
+          {items.map((item) => {
+            const isActive = location.pathname === item.url;
+
+            return (
+              <SidebarMenuItem key={item.title}>
+                <Link style={{ display: "flex", width: "100%" }} to={item.url}>
+                  <SidebarMenuButton
+                    className={
+                      isActive ? "bg-primary text-primary-foreground" : ""
+                    }
+                    tooltip={item.title}
+                  >
+                    {item.icon && <item.icon />}
+                    <span>{item.title}</span>
+                  </SidebarMenuButton>
+                </Link>
+              </SidebarMenuItem>
+            );
+          })}
         </SidebarMenu>
       </SidebarGroupContent>
     </SidebarGroup>

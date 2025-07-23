@@ -16,7 +16,12 @@ const data = {
   navMain: [
     {
       title: "Dashboard",
-      url: "#",
+      url: "/",
+      icon: IconDashboard,
+    },
+    {
+      title: "FX Utilization",
+      url: "/fx-utilization",
       icon: IconDashboard,
     },
   ],
