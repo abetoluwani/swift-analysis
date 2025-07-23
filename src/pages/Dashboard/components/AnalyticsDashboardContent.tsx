@@ -14,11 +14,9 @@ const AnalyticsDashboardContent: React.FC = () => {
   return (
     <div className="flex flex-col p-8 space-y-8">
       <div className="flex flex-col">
-        <h1 className="text-3xl font-bold tracking-tight">
-          Analytics Dashboard
-        </h1>
+        <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
         <p className="text-muted-foreground">
-          Business performance metrics and key indicators
+          Performance metrics and key indicators
         </p>
       </div>
 
