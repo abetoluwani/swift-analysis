@@ -9,24 +9,6 @@ import {
   Filter,
 } from "lucide-react";
 
-
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { CapitalRepatriationTable } from "./components/capital-repatriation-table";
 import { FormATable } from "./components/form-a-table";
 import { FormMTable } from "./components/form-m-table";
@@ -35,6 +17,24 @@ import { capitalRepatriationData } from "./data/capital-repatriation-data";
 import { formAData } from "./data/form-a-data";
 import { formMData } from "./data/form-m-data";
 import { unclassifiedData } from "./data/unclassified-data";
+
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
 
 interface FormData {
   id: string;
