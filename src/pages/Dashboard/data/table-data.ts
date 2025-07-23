@@ -2,7 +2,7 @@
 export const tableData = [
   {
     id: 1,
-    product: "Product A",
+    product: "Form A",
     sales: 324500,
     growth: 12.5,
     region: "North America",
@@ -10,7 +10,7 @@ export const tableData = [
   },
   {
     id: 2,
-    product: "Product B",
+    product: "Form B",
     sales: 256300,
     growth: -2.3,
     region: "Europe",
@@ -18,7 +18,7 @@ export const tableData = [
   },
   {
     id: 3,
-    product: "Product C",
+    product: "Form C",
     sales: 198700,
     growth: 5.8,
     region: "Asia Pacific",
@@ -26,7 +26,7 @@ export const tableData = [
   },
   {
     id: 4,
-    product: "Product D",
+    product: "Form D",
     sales: 187400,
     growth: 9.1,
     region: "North America",
@@ -34,7 +34,7 @@ export const tableData = [
   },
   {
     id: 5,
-    product: "Product E",
+    product: "Form E",
     sales: 145200,
     growth: 3.7,
     region: "Europe",
@@ -42,7 +42,7 @@ export const tableData = [
   },
   {
     id: 6,
-    product: "Product F",
+    product: "Capital Repatriation",
     sales: 132800,
     growth: -1.5,
     region: "Latin America",
@@ -50,7 +50,7 @@ export const tableData = [
   },
   {
     id: 7,
-    product: "Product G",
+    product: "Unclassified",
     sales: 97600,
     growth: 7.2,
     region: "Africa",
@@ -58,7 +58,7 @@ export const tableData = [
   },
   {
     id: 8,
-    product: "Product H",
+    product: "Form H",
     sales: 85300,
     growth: -0.8,
     region: "Asia Pacific",

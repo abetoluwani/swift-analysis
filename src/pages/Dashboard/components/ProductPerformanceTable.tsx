@@ -40,7 +40,7 @@ const ProductPerformanceTable: React.FC<ProductPerformanceTableProps> = ({
           <TableHeader>
             <TableRow>
               <TableHead>Product</TableHead>
-              <TableHead className="text-right">Sales ($)</TableHead>
+              <TableHead className="text-right"> FX OUT ($)</TableHead>
               <TableHead className="text-right">Growth (%)</TableHead>
               <TableHead>Region</TableHead>
               <TableHead>Status</TableHead>
