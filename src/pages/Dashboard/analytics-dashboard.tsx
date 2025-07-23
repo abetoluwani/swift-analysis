@@ -8,7 +8,6 @@ import {
   Tooltip,
 } from "recharts";
 
-import DashboardLayout from "@/layouts/dashboard";
 import {
   Card,
   CardContent,
@@ -208,101 +207,99 @@ const PieChartCard: React.FC<PieChartCardProps> = ({
 
 export default function AnalyticsDashboard() {
   return (
-    <DashboardLayout>
-      <div className="flex flex-col p-8 space-y-8">
-        <div className="flex flex-col">
-          <h1 className="text-3xl font-bold tracking-tight">
-            Analytics Dashboard
-          </h1>
-          <p className="text-muted-foreground">
-            Business performance metrics and key indicators
-          </p>
-        </div>
-
-        {/* Charts Grid */}
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <PieChartCard
-            data={revenueData}
-            description="Breakdown by revenue source"
-            title="Revenue Distribution"
-          />
-
-          <PieChartCard
-            data={customerData}
-            description="Distribution by customer type"
-            title="Customer Segments"
-          />
-
-          <PieChartCard
-            data={regionData}
-            description="Sales by geographic region"
-            innerRadius={30}
-            outerRadius={70}
-            paddingAngle={2}
-            title="Regional Performance"
-          />
-
-          <PieChartCard
-            data={segmentData}
-            description="Sales by industry vertical"
-            innerRadius={30}
-            outerRadius={70}
-            paddingAngle={2}
-            title="Market Segments"
-          />
-        </div>
-
-        {/* Table Section */}
-        <Card>
-          <CardHeader>
-            <CardTitle>Product Performance</CardTitle>
-            <CardDescription>
-              Detailed breakdown of product sales and growth
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Product</TableHead>
-                  <TableHead className="text-right">Sales ($)</TableHead>
-                  <TableHead className="text-right">Growth (%)</TableHead>
-                  <TableHead>Region</TableHead>
-                  <TableHead>Status</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {tableData.map((row) => (
-                  <TableRow key={row.id}>
-                    <TableCell className="font-medium">{row.product}</TableCell>
-                    <TableCell className="text-right">
-                      {row.sales.toLocaleString()}
-                    </TableCell>
-                    <TableCell
-                      className={`text-right ${row.growth >= 0 ? "text-green-600" : "text-red-600"}`}
-                    >
-                      {row.growth > 0 ? "+" : ""}
-                      {row.growth}%
-                    </TableCell>
-                    <TableCell>{row.region}</TableCell>
-                    <TableCell>
-                      <span
-                        className={`px-2 py-1 rounded-full text-xs font-medium ${
-                          row.status === "Active"
-                            ? "bg-green-100 text-green-800"
-                            : "bg-red-100 text-red-800"
-                        }`}
-                      >
-                        {row.status}
-                      </span>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </CardContent>
-        </Card>
+    <div className="flex flex-col p-8 space-y-8">
+      <div className="flex flex-col">
+        <h1 className="text-3xl font-bold tracking-tight">
+          Analytics Dashboard
+        </h1>
+        <p className="text-muted-foreground">
+          Business performance metrics and key indicators
+        </p>
       </div>
-    </DashboardLayout>
+
+      {/* Charts Grid */}
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <PieChartCard
+          data={revenueData}
+          description="Breakdown by revenue source"
+          title="Revenue Distribution"
+        />
+
+        <PieChartCard
+          data={customerData}
+          description="Distribution by customer type"
+          title="Customer Segments"
+        />
+
+        <PieChartCard
+          data={regionData}
+          description="Sales by geographic region"
+          innerRadius={30}
+          outerRadius={70}
+          paddingAngle={2}
+          title="Regional Performance"
+        />
+
+        <PieChartCard
+          data={segmentData}
+          description="Sales by industry vertical"
+          innerRadius={30}
+          outerRadius={70}
+          paddingAngle={2}
+          title="Market Segments"
+        />
+      </div>
+
+      {/* Table Section */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Product Performance</CardTitle>
+          <CardDescription>
+            Detailed breakdown of product sales and growth
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead>Product</TableHead>
+                <TableHead className="text-right">Sales ($)</TableHead>
+                <TableHead className="text-right">Growth (%)</TableHead>
+                <TableHead>Region</TableHead>
+                <TableHead>Status</TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {tableData.map((row) => (
+                <TableRow key={row.id}>
+                  <TableCell className="font-medium">{row.product}</TableCell>
+                  <TableCell className="text-right">
+                    {row.sales.toLocaleString()}
+                  </TableCell>
+                  <TableCell
+                    className={`text-right ${row.growth >= 0 ? "text-green-600" : "text-red-600"}`}
+                  >
+                    {row.growth > 0 ? "+" : ""}
+                    {row.growth}%
+                  </TableCell>
+                  <TableCell>{row.region}</TableCell>
+                  <TableCell>
+                    <span
+                      className={`px-2 py-1 rounded-full text-xs font-medium ${
+                        row.status === "Active"
+                          ? "bg-green-100 text-green-800"
+                          : "bg-red-100 text-red-800"
+                      }`}
+                    >
+                      {row.status}
+                    </span>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
+        </CardContent>
+      </Card>
+    </div>
   );
 }
