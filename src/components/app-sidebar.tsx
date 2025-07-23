@@ -1,6 +1,10 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
-import { IconDashboard, IconInnerShadowTop } from "@tabler/icons-react";
+import {
+  IconChartPie,
+  IconDashboard,
+  IconInnerShadowTop,
+} from "@tabler/icons-react";
 
 import { NavMain } from "@/components/nav-main";
 import {
@@ -17,7 +21,7 @@ const data = {
     {
       title: "Dashboard",
       url: "/",
-      icon: IconDashboard,
+      icon: IconChartPie,
     },
     {
       title: "FX Utilization",

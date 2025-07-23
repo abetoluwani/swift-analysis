@@ -9,14 +9,6 @@ import {
   Filter,
 } from "lucide-react";
 
-import { FormATable } from "./fx-utilization/components/form-a-table";
-import { FormMTable } from "./fx-utilization/components/form-m-table";
-import { CapitalRepatriationTable } from "./fx-utilization/components/capital-repatriation-table";
-import { UnclassifiedTable } from "./fx-utilization/components/unclassified-table";
-import { formAData } from "./fx-utilization/data/form-a-data";
-import { formMData } from "./fx-utilization/data/form-m-data";
-import { capitalRepatriationData } from "./fx-utilization/data/capital-repatriation-data";
-import { unclassifiedData } from "./fx-utilization/data/unclassified-data";
 
 import {
   Select,
@@ -35,6 +27,14 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { CapitalRepatriationTable } from "./components/capital-repatriation-table";
+import { FormATable } from "./components/form-a-table";
+import { FormMTable } from "./components/form-m-table";
+import { UnclassifiedTable } from "./components/unclassified-table";
+import { capitalRepatriationData } from "./data/capital-repatriation-data";
+import { formAData } from "./data/form-a-data";
+import { formMData } from "./data/form-m-data";
+import { unclassifiedData } from "./data/unclassified-data";
 
 interface FormData {
   id: string;
