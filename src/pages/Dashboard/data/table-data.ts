@@ -42,22 +42,6 @@ export const tableData = [
   },
   {
     id: 6,
-    product: "Capital Repatriation",
-    sales: 132800,
-    growth: -1.5,
-    region: "Latin America",
-    status: "Inactive",
-  },
-  {
-    id: 7,
-    product: "Unclassified",
-    sales: 97600,
-    growth: 7.2,
-    region: "Africa",
-    status: "Active",
-  },
-  {
-    id: 8,
     product: "Form H",
     sales: 85300,
     growth: -0.8,
