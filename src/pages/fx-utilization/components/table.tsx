@@ -1,0 +1,158 @@
+import { Download } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+interface TableProps<T> {
+  data: T[];
+  formType?: string;
+}
+
+export function FormATable<T extends Record<string, any>>({
+  data,
+  formType = "Form A",
+}: TableProps<T>) {
+  // Determine form name based on formType prop or data inspection
+  const formName = formType;
+
+  const exportToExcel = () => {
+    const escapeCSVField = (field: string | number): string => {
+      const str = String(field);
+
+      return `"${str.replace(/"/g, '""')}"`;
+    };
+    const headers = [
+      "ID",
+      `${formName} Number From Swift`,
+      `${formName} Number On Trms`,
+      "Payment Amount On Swift",
+      "Disbursed Amount on Trms",
+      "Counterparty Info On Payment Instruction",
+      "Currency",
+    ];
+    const csvRows = [
+      headers.map(escapeCSVField).join(";"),
+      ...data.map((record) => {
+        // Generic mapping for any record type
+        const id = record.id || "";
+        const swiftNumber =
+          record.applicantId || record.importerTin || record.referenceId || "";
+        const trmsNumber =
+          record.applicantName ||
+          record.importerName ||
+          record.recipientName ||
+          "";
+        const swiftAmount =
+          record.amount || record.invoiceAmount || record.transferAmount || 0;
+        const trmsAmount =
+          record.amount || record.nairaEquivalent || record.transferAmount || 0;
+        const counterparty =
+          record.bankName || record.recipientBank || record.counterparty || "";
+        const currency = record.currency || "USD";
+
+        return [
+          id,
+          swiftNumber,
+          trmsNumber,
+          swiftAmount,
+          trmsAmount,
+          counterparty,
+          currency,
+        ]
+          .map(escapeCSVField)
+          .join(";");
+      }),
+    ];
+    const csvContent = "\uFEFF" + csvRows.join("\r\n");
+    const blob = new Blob([csvContent], {
+      type: "text/csv;charset=utf-8;",
+    });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+
+    a.href = url;
+    a.download = `${formName.toLowerCase()}-data-${new Date().toISOString().split("T")[0]}.csv`;
+    a.click();
+    window.URL.revokeObjectURL(url);
+  };
+
+  // Function removed as it's not used
+
+  return (
+    <div className="space-y-4">
+      <div className="flex justify-between items-center">
+        <h3 className="text-lg font-semibold">{formName} Applications</h3>
+        <Button className="flex items-center gap-2" onClick={exportToExcel}>
+          <Download className="h-4 w-4" />
+          Export to Excel
+        </Button>
+      </div>
+      <div className="rounded-md border">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>ID</TableHead>
+              <TableHead>{formName} Number From Swift</TableHead>
+              <TableHead>{formName} Number On Trms</TableHead>
+              <TableHead>Payment Amount On Swift</TableHead>
+              <TableHead>Disbursed Amount on Trms</TableHead>
+              <TableHead>Counterparty Info On Payment Instruction</TableHead>
+              <TableHead>Currency</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {data.map((record) => {
+              // Generic mapping for any record type
+              const id = record.id || "";
+              const swiftNumber =
+                record.applicantId ||
+                record.importerTin ||
+                record.referenceId ||
+                "";
+              const trmsNumber =
+                record.applicantName ||
+                record.importerName ||
+                record.recipientName ||
+                "";
+              const swiftAmount =
+                record.amount ||
+                record.invoiceAmount ||
+                record.transferAmount ||
+                0;
+              const trmsAmount =
+                record.amount ||
+                record.nairaEquivalent ||
+                record.transferAmount ||
+                0;
+              const counterparty =
+                record.bankName ||
+                record.recipientBank ||
+                record.counterparty ||
+                "";
+              const currency = record.currency || "USD";
+
+              return (
+                <TableRow key={id}>
+                  <TableCell className="font-medium">{id}</TableCell>
+                  <TableCell>{swiftNumber}</TableCell>
+                  <TableCell>{trmsNumber}</TableCell>
+                  <TableCell>${swiftAmount.toLocaleString()}</TableCell>
+                  <TableCell>${trmsAmount.toLocaleString()}</TableCell>
+                  <TableCell>{counterparty}</TableCell>
+                  <TableCell>{currency}</TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+      </div>
+    </div>
+  );
+}

@@ -9,10 +9,7 @@ import {
   Filter,
 } from "lucide-react";
 
-import { CapitalRepatriationTable } from "./components/capital-repatriation-table";
-import { FormATable } from "./components/form-a-table";
-import { FormMTable } from "./components/form-m-table";
-import { UnclassifiedTable } from "./components/unclassified-table";
+import { FormATable } from "./components/table";
 import { capitalRepatriationData } from "./data/capital-repatriation-data";
 import { formAData } from "./data/form-a-data";
 import { formMData } from "./data/form-m-data";
@@ -250,14 +247,10 @@ export default function FxUtilization() {
 
         {/* Tabular Data Section */}
         <div className="mt-8">
-          {selectedForm.id === "form-a" && <FormATable data={formAData} />}
-          {selectedForm.id === "form-m" && <FormMTable data={formMData} />}
-          {selectedForm.id === "capital-repatriation" && (
-            <CapitalRepatriationTable data={capitalRepatriationData} />
-          )}
-          {selectedForm.id === "unclassified" && (
-            <UnclassifiedTable data={unclassifiedData} />
-          )}
+          {selectedForm.id === "form-a" && <FormATable data={formAData} formType="Form A" />}
+          {selectedForm.id === "form-m" && <FormATable data={formMData} formType="Form M" />}
+          {selectedForm.id === "capital-repatriation" && <FormATable data={capitalRepatriationData} formType="Capital Repatriation" />}
+          {selectedForm.id === "unclassified" && <FormATable data={unclassifiedData} formType="Unclassified" />}
         </div>
       </div>
     );
