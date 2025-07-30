@@ -26,8 +26,8 @@ export const unclassifiedData: UnclassifiedRecord[] = [
         exchangeRate: 1580,
         nairaEquivalent: 7900000,
         status: "Approved",
-        bankName: "Access Bank",
-        accountNumber: "0123456789",
+        bankName: "CITI NY",
+        accountNumber: "30474656363",
         purpose: "Educational Services",
     },
     {

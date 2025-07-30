@@ -25,8 +25,8 @@ export const formAData: FormARecord[] = [
         purpose: "Medical Treatment",
         status: "Approved",
         approvedDate: "2024-01-16",
-        bankName: "First Bank Nigeria",
-        accountNumber: "1234567890",
+        bankName: "CITI NY",
+        accountNumber: "30474656363",
     },
     {
         id: "FA-002",

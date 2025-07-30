@@ -29,8 +29,8 @@ export const capitalRepatriationData: CapitalRepatriationRecord[] = [
         nairaEquivalent: 7900000000,
         status: "Approved",
         approvalDate: "2024-01-18",
-        bankName: "Standard Chartered",
-        beneficiaryAccount: "SC78912345",
+        bankName: "CITI NY",
+        beneficiaryAccount: "30474656363",
     },
     {
         id: "CR-002",

@@ -69,29 +69,29 @@ const formsData: FormData[] = [
     applications: 234,
     approvalRate: 94,
   },
-  {
-    id: "capital-repatriation",
-    name: "Capital Repatriation",
-    description: "Repatriation of capital investments and dividends",
-    volume: 15,
-    value: 1000000000,
-    status: "Pending",
-    lastUpdated: "2024-01-13",
-    applications: 45,
-    approvalRate: 76,
-  },
-  {
-    id: "unclassified",
-    name: "Unclassified",
-    description:
-      "Other foreign exchange transactions not covered by specific forms",
-    volume: 40,
-    value: 30000000,
-    status: "Completed",
-    lastUpdated: "2024-01-12",
-    applications: 89,
-    approvalRate: 82,
-  },
+  // {
+  //   id: "capital-repatriation",
+  //   name: "Capital Repatriation",
+  //   description: "Repatriation of capital investments and dividends",
+  //   volume: 15,
+  //   value: 1000000000,
+  //   status: "Pending",
+  //   lastUpdated: "2024-01-13",
+  //   applications: 45,
+  //   approvalRate: 76,
+  // },
+  // {
+  //   id: "unclassified",
+  //   name: "Unclassified",
+  //   description:
+  //     "Other foreign exchange transactions not covered by specific forms",
+  //   volume: 40,
+  //   value: 30000000,
+  //   status: "Completed",
+  //   lastUpdated: "2024-01-12",
+  //   applications: 89,
+  //   approvalRate: 82,
+  // },
 ];
 
 export default function FxUtilization() {

@@ -50,11 +50,14 @@ export function FormATable<T extends Record<string, any>>({
           record.recipientName ||
           "";
         const swiftAmount =
-          record.amount || record.invoiceAmount || record.transferAmount || 0;
+          record.amount || record.invoiceAmount || record.repatriationAmount || record.transferAmount || 0;
         const trmsAmount =
           record.amount || record.nairaEquivalent || record.transferAmount || 0;
-        const counterparty =
-          record.bankName || record.recipientBank || record.counterparty || "";
+        // Format counterparty info as "BANK NAME, ACCOUNT/REF NUMBER, COMPANY NAME" 
+        const bankName = record.bankName || record.recipientBank || "CITI NY";
+        const accountNumber = record.accountNumber || record.beneficiaryAccount || record.referenceNumber || "30474656363";
+        const companyName = record.companyName || record.applicantName || record.importerName || record.investorName || "BMCY LLC";
+        const counterparty = `${bankName}, ${accountNumber}, ${companyName}`;
         const currency = record.currency || "USD";
 
         return [
@@ -124,6 +127,7 @@ export function FormATable<T extends Record<string, any>>({
               const swiftAmount =
                 record.amount ||
                 record.invoiceAmount ||
+                record.repatriationAmount ||
                 record.transferAmount ||
                 0;
               const trmsAmount =
@@ -131,11 +135,11 @@ export function FormATable<T extends Record<string, any>>({
                 record.nairaEquivalent ||
                 record.transferAmount ||
                 0;
-              const counterparty =
-                record.bankName ||
-                record.recipientBank ||
-                record.counterparty ||
-                "";
+              // Format counterparty info as "BANK NAME, ACCOUNT/REF NUMBER, COMPANY NAME"
+              const bankName = record.bankName || record.recipientBank || "CITI NY";
+              const accountNumber = record.accountNumber || record.beneficiaryAccount || record.referenceNumber || "30474656363";
+              const companyName = record.companyName || record.applicantName || record.importerName || record.investorName || "BMCY LLC";
+              const counterparty = `${bankName}, ${accountNumber}, ${companyName}`;
               const currency = record.currency || "USD";
 
               return (

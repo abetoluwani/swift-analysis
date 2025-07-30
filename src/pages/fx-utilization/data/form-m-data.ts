@@ -13,6 +13,7 @@ export interface FormMRecord {
     status: "Cleared" | "Under Review" | "Rejected";
     portOfEntry: string;
     bankName: string;
+    accountNumber?: string;
 }
 
 export const formMData: FormMRecord[] = [
@@ -46,7 +47,8 @@ export const formMData: FormMRecord[] = [
         nairaEquivalent: 39375000,
         status: "Under Review",
         portOfEntry: "Port Harcourt",
-        bankName: "Access Bank",
+        bankName: "CITI NY",
+        accountNumber: "30474656363",
     },
     {
         id: "FM-003",
