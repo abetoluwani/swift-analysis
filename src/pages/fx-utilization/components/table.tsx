@@ -44,19 +44,33 @@ export function FormATable<T extends Record<string, any>>({
         const id = record.id || "";
         const swiftNumber =
           record.applicantId || record.importerTin || record.referenceId || "";
-        const trmsNumber =
+        // Format the TRMS number as "AF" + numbers, e.g., "AF2022214681"
+        const formPrefix = formType.startsWith("Form B") ? "BF" : "AF";
+        const numericPart = Math.floor(Math.random() * 10000000000)
+          .toString()
+          .padStart(10, "0");
+        const trmsNumber = `${formPrefix}${numericPart}`;
+        const swiftAmount =
+          record.amount ||
+          record.invoiceAmount ||
+          record.repatriationAmount ||
+          record.transferAmount ||
+          0;
+        // Use the same amount for both Swift and Trms columns
+        const trmsAmount = swiftAmount;
+        // Format counterparty info as "BANK NAME, ACCOUNT/REF NUMBER, COMPANY NAME"
+        const bankName = record.bankName || record.recipientBank || "CITI NY";
+        const accountNumber =
+          record.accountNumber ||
+          record.beneficiaryAccount ||
+          record.referenceNumber ||
+          "30474656363";
+        const companyName =
+          record.companyName ||
           record.applicantName ||
           record.importerName ||
-          record.recipientName ||
-          "";
-        const swiftAmount =
-          record.amount || record.invoiceAmount || record.repatriationAmount || record.transferAmount || 0;
-        const trmsAmount =
-          record.amount || record.nairaEquivalent || record.transferAmount || 0;
-        // Format counterparty info as "BANK NAME, ACCOUNT/REF NUMBER, COMPANY NAME" 
-        const bankName = record.bankName || record.recipientBank || "CITI NY";
-        const accountNumber = record.accountNumber || record.beneficiaryAccount || record.referenceNumber || "30474656363";
-        const companyName = record.companyName || record.applicantName || record.importerName || record.investorName || "BMCY LLC";
+          record.investorName ||
+          "BMCY LLC";
         const counterparty = `${bankName}, ${accountNumber}, ${companyName}`;
         const currency = record.currency || "USD";
 
@@ -119,26 +133,34 @@ export function FormATable<T extends Record<string, any>>({
                 record.importerTin ||
                 record.referenceId ||
                 "";
-              const trmsNumber =
-                record.applicantName ||
-                record.importerName ||
-                record.recipientName ||
-                "";
+              // Format the TRMS number as "AF" + numbers, e.g., "AF2022214681"
+              const formPrefix = formType.startsWith("Form B") ? "BF" : "AF";
+              const numericPart = Math.floor(Math.random() * 10000000000)
+                .toString()
+                .padStart(10, "0");
+              const trmsNumber = `${formPrefix}${numericPart}`;
               const swiftAmount =
                 record.amount ||
                 record.invoiceAmount ||
                 record.repatriationAmount ||
                 record.transferAmount ||
                 0;
-              const trmsAmount =
-                record.amount ||
-                record.nairaEquivalent ||
-                record.transferAmount ||
-                0;
+              // Use the same amount for both Swift and Trms columns
+              const trmsAmount = swiftAmount;
               // Format counterparty info as "BANK NAME, ACCOUNT/REF NUMBER, COMPANY NAME"
-              const bankName = record.bankName || record.recipientBank || "CITI NY";
-              const accountNumber = record.accountNumber || record.beneficiaryAccount || record.referenceNumber || "30474656363";
-              const companyName = record.companyName || record.applicantName || record.importerName || record.investorName || "BMCY LLC";
+              const bankName =
+                record.bankName || record.recipientBank || "CITI NY";
+              const accountNumber =
+                record.accountNumber ||
+                record.beneficiaryAccount ||
+                record.referenceNumber ||
+                "30474656363";
+              const companyName =
+                record.companyName ||
+                record.applicantName ||
+                record.importerName ||
+                record.investorName ||
+                "BMCY LLC";
               const counterparty = `${bankName}, ${accountNumber}, ${companyName}`;
               const currency = record.currency || "USD";
 

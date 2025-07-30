@@ -10,10 +10,8 @@ import {
 } from "lucide-react";
 
 import { FormATable } from "./components/table";
-import { capitalRepatriationData } from "./data/capital-repatriation-data";
 import { formAData } from "./data/form-a-data";
 import { formMData } from "./data/form-m-data";
-import { unclassifiedData } from "./data/unclassified-data";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -45,29 +43,60 @@ interface FormData {
   approvalRate: number;
 }
 
+// Calculate real totals from the data
+const calculateFormAMetrics = () => {
+  const totalVolume = formAData.length;
+  const totalValue = formAData.reduce((sum, record) => sum + record.amount, 0);
+  const approvedCount = formAData.filter(
+    (record) => record.status === "Approved",
+  ).length;
+  const approvalRate =
+    totalVolume > 0 ? Math.round((approvedCount / totalVolume) * 100) : 0;
+
+  return { volume: totalVolume, value: totalValue, approvalRate };
+};
+
+const calculateFormMMetrics = () => {
+  const totalVolume = formMData.length;
+  const totalValue = formMData.reduce(
+    (sum, record) => sum + record.invoiceAmount,
+    0,
+  );
+  const approvedCount = formMData.filter(
+    (record) => record.status === "Cleared",
+  ).length;
+  const approvalRate =
+    totalVolume > 0 ? Math.round((approvedCount / totalVolume) * 100) : 0;
+
+  return { volume: totalVolume, value: totalValue, approvalRate };
+};
+
+const formAMetrics = calculateFormAMetrics();
+const formMMetrics = calculateFormMMetrics();
+
 const formsData: FormData[] = [
   {
     id: "form-a",
     name: "Form A",
     description:
       "Application for Personal Travel Allowance (PTA) and Business Travel Allowance (BTA)",
-    volume: 20,
-    value: 20000,
+    volume: formAMetrics.volume,
+    value: formAMetrics.value,
     status: "Active",
     lastUpdated: "2024-01-15",
-    applications: 156,
-    approvalRate: 89,
+    applications: formAData.length,
+    approvalRate: formAMetrics.approvalRate,
   },
   {
     id: "form-m",
     name: "Form M",
     description: "Import duty payment form for goods and services",
-    volume: 30,
-    value: 5600000,
+    volume: formMMetrics.volume,
+    value: formMMetrics.value,
     status: "Active",
     lastUpdated: "2024-01-14",
-    applications: 234,
-    approvalRate: 94,
+    applications: formMData.length,
+    approvalRate: formMMetrics.approvalRate,
   },
   // {
   //   id: "capital-repatriation",
@@ -247,10 +276,12 @@ export default function FxUtilization() {
 
         {/* Tabular Data Section */}
         <div className="mt-8">
-          {selectedForm.id === "form-a" && <FormATable data={formAData} formType="Form A" />}
-          {selectedForm.id === "form-m" && <FormATable data={formMData} formType="Form M" />}
-          {selectedForm.id === "capital-repatriation" && <FormATable data={capitalRepatriationData} formType="Capital Repatriation" />}
-          {selectedForm.id === "unclassified" && <FormATable data={unclassifiedData} formType="Unclassified" />}
+          {selectedForm.id === "form-a" && (
+            <FormATable data={formAData} formType="Form A" />
+          )}
+          {selectedForm.id === "form-m" && (
+            <FormATable data={formMData} formType="Form M" />
+          )}{" "}
         </div>
       </div>
     );
